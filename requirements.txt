@@ -4,6 +4,11 @@ sqlalchemy
 pydantic
 pydantic-settings
 
+# Auth
+python-jose[cryptography]
+bcrypt
+python-multipart
+
 # Dev / tooling
 ruff
 pytest

@@ -1,10 +1,11 @@
-def test_create_task(client, created_user):
+def test_create_task(client, created_user, auth_headers):
     response = client.post(
-        f"/users/{created_user['id']}/tasks",
+        "/tasks",
         json={
             "title": "Complete Week 2",
             "description": "Finish FastAPI assignment",
         },
+        headers=auth_headers,
     )
 
     assert response.status_code == 201
@@ -16,18 +17,14 @@ def test_create_task(client, created_user):
     assert data["owner_id"] == created_user["id"]
 
 
-def test_create_task_user_not_found(client):
-    response = client.post(
-        "/users/99999999/tasks",
-        json={"title": "Orphan task"},
-    )
+def test_create_task_unauthorized(client):
+    response = client.post("/tasks", json={"title": "No auth"})
 
-    assert response.status_code == 404
-    assert response.json()["detail"] == "User not found"
+    assert response.status_code == 401
 
 
-def test_get_tasks(client, created_user, created_task):
-    response = client.get(f"/users/{created_user['id']}/tasks")
+def test_get_tasks(client, created_task, auth_headers):
+    response = client.get("/tasks", headers=auth_headers)
 
     assert response.status_code == 200
 
@@ -36,31 +33,31 @@ def test_get_tasks(client, created_user, created_task):
     assert tasks[0]["id"] == created_task["id"]
 
 
-def test_get_tasks_user_not_found(client):
-    response = client.get("/users/99999999/tasks")
+def test_get_tasks_unauthorized(client):
+    response = client.get("/tasks")
 
-    assert response.status_code == 404
-    assert response.json()["detail"] == "User not found"
+    assert response.status_code == 401
 
 
-def test_get_task(client, created_task):
-    response = client.get(f"/tasks/{created_task['id']}")
+def test_get_task(client, created_task, auth_headers):
+    response = client.get(f"/tasks/{created_task['id']}", headers=auth_headers)
 
     assert response.status_code == 200
     assert response.json()["title"] == created_task["title"]
 
 
-def test_get_task_not_found(client):
-    response = client.get("/tasks/99999999")
+def test_get_task_not_found(client, auth_headers):
+    response = client.get("/tasks/99999999", headers=auth_headers)
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Task not found"
 
 
-def test_update_task(client, created_task):
+def test_update_task(client, created_task, auth_headers):
     response = client.patch(
         f"/tasks/{created_task['id']}",
         json={"title": "Updated Task", "completed": True},
+        headers=auth_headers,
     )
 
     assert response.status_code == 200
@@ -72,28 +69,29 @@ def test_update_task(client, created_task):
     assert data["description"] == created_task["description"]
 
 
-def test_update_task_not_found(client):
+def test_update_task_not_found(client, auth_headers):
     response = client.patch(
         "/tasks/99999999",
         json={"title": "Nope"},
+        headers=auth_headers,
     )
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Task not found"
 
 
-def test_delete_task(client, created_task):
-    response = client.delete(f"/tasks/{created_task['id']}")
+def test_delete_task(client, created_task, auth_headers):
+    response = client.delete(f"/tasks/{created_task['id']}", headers=auth_headers)
 
     assert response.status_code == 204
 
     # The task should no longer exist.
-    follow_up = client.get(f"/tasks/{created_task['id']}")
+    follow_up = client.get(f"/tasks/{created_task['id']}", headers=auth_headers)
     assert follow_up.status_code == 404
 
 
-def test_delete_task_not_found(client):
-    response = client.delete("/tasks/99999999")
+def test_delete_task_not_found(client, auth_headers):
+    response = client.delete("/tasks/99999999", headers=auth_headers)
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Task not found"

@@ -8,6 +8,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.database import Base
 from app.main import app
+from app.models import User
 from app.routers import get_db
 
 TEST_DATABASE_URL = "sqlite:///./test.db"
@@ -66,14 +67,59 @@ def created_user(client, unique_email):
 
 
 @pytest.fixture
-def created_task(client, created_user):
-    """Create and return a fresh task owned by a fresh user."""
+def auth_headers(client, created_user):
+    """Log in as the created user and return a Bearer auth header."""
     response = client.post(
-        f"/users/{created_user['id']}/tasks",
+        "/auth/login",
+        data={"username": created_user["email"], "password": "password123"},
+    )
+    assert response.status_code == 200
+    token = response.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def admin_user(client):
+    """Create a user and promote them to admin directly in the database."""
+    email = f"admin-{uuid.uuid4().hex}@example.com"
+    response = client.post(
+        "/users/",
+        json={"email": email, "password": "password123"},
+    )
+    assert response.status_code == 201
+    user = response.json()
+    db = TestingSessionLocal()
+    try:
+        db_user = db.get(User, user["id"])
+        db_user.role = "admin"
+        db.commit()
+    finally:
+        db.close()
+    return user
+
+
+@pytest.fixture
+def admin_headers(client, admin_user):
+    """Log in as the admin user and return a Bearer auth header."""
+    response = client.post(
+        "/auth/login",
+        data={"username": admin_user["email"], "password": "password123"},
+    )
+    assert response.status_code == 200
+    token = response.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def created_task(client, auth_headers):
+    """Create and return a fresh task owned by the authenticated user."""
+    response = client.post(
+        "/tasks",
         json={
             "title": "Sample task",
             "description": "A task created for testing",
         },
+        headers=auth_headers,
     )
     assert response.status_code == 201
     return response.json()
