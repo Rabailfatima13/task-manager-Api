@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -9,10 +11,15 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Task Manager API")
 
-# Allow the Vite dev server (React frontend) to call the API from the browser.
+# Allow the frontend to call the API from the browser. Defaults to the Vite
+# dev server; override with a comma-separated ALLOWED_ORIGINS env var to add
+# the deployed frontend's URL in production.
+default_origins = "http://localhost:5173,http://127.0.0.1:5173"
+allowed_origins = os.getenv("ALLOWED_ORIGINS", default_origins).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
