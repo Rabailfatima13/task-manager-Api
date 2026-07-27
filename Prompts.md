@@ -92,3 +92,83 @@ Keep each test independent and avoid changing unrelated files.
 Help me run Ruff on my project.
 
 Explain any linting issues and suggest the smallest possible fixes while preserving the existing functionality.
+
+---
+
+# Week 3 – prompts.md
+
+## Prompt 1 – Role-Based Authorization
+
+Implement Task 2: Add role-based authorization.
+
+Requirements:
+- Add exactly two roles: Admin and User.
+- Users can only access and modify their own tasks.
+- Admins can access and manage all users and tasks.
+- Protect the required endpoints.
+
+Modify only the necessary files.
+
+Stop after Task 2 is complete.
+
+---
+
+## Prompt 2 – Frontend Integration
+
+Implement Task 3: Connect the existing Week 1 React frontend to the Week 2 FastAPI backend.
+
+Requirements:
+- Replace dummy data with API calls.
+- Connect login.
+- Store and send the JWT token.
+- Connect task CRUD operations to the backend.
+- Reuse existing components where possible.
+
+Modify only the required frontend files.
+
+Stop after Task 3 is complete.
+
+---
+
+## Prompt 3 – API Tests
+
+Implement Task 4: Write API tests.
+
+Requirements:
+- Cover authentication.
+- Cover CRUD endpoints.
+- Cover error paths.
+- Reuse the existing pytest setup.
+- Modify or add only the necessary test files.
+
+Stop after Task 4 is complete.
+
+---
+
+## Prompt 4 – End-to-End Integration Test
+
+Implement Task 5: Create one end-to-end integration test.
+
+The test should cover:
+- Register user.
+- Login.
+- Create task.
+- Read task.
+- Update task.
+- Delete task.
+
+Reuse existing fixtures.
+
+Stop after Task 5 is complete.
+
+---
+
+## Prompt 5 – Update Prompts Log
+
+Implement Task 6: Update prompts.md.
+
+Add only the prompts used during Week 3.
+
+Keep the existing formatting.
+
+Stop after Task 6 is complete.

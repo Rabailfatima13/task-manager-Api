@@ -23,6 +23,16 @@ def test_create_task_unauthorized(client):
     assert response.status_code == 401
 
 
+def test_create_task_missing_title(client, auth_headers):
+    response = client.post(
+        "/tasks",
+        json={"description": "No title provided"},
+        headers=auth_headers,
+    )
+
+    assert response.status_code == 422
+
+
 def test_get_tasks(client, created_task, auth_headers):
     response = client.get("/tasks", headers=auth_headers)
 

@@ -17,6 +17,18 @@ def test_user_cannot_access_another_users_task(client, created_task):
     assert response.status_code == 404
 
 
+def test_user_cannot_update_another_users_task(client, created_task):
+    other = _make_user_headers(client, "intruder3@example.com")
+
+    response = client.patch(
+        f"/tasks/{created_task['id']}",
+        json={"title": "Hijacked"},
+        headers=other,
+    )
+
+    assert response.status_code == 404
+
+
 def test_user_cannot_delete_another_users_task(client, created_task):
     other = _make_user_headers(client, "intruder2@example.com")
 

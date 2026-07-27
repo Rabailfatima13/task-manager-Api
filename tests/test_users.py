@@ -11,6 +11,24 @@ def test_create_user(client, unique_email):
     assert "id" in data
 
 
+def test_create_user_invalid_email(client):
+    response = client.post(
+        "/users/",
+        json={"email": "not-an-email", "password": "password123"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_create_user_password_too_short(client, unique_email):
+    response = client.post(
+        "/users/",
+        json={"email": unique_email, "password": "short"},
+    )
+
+    assert response.status_code == 422
+
+
 def test_get_users(client, created_user, admin_headers):
     response = client.get("/users/", headers=admin_headers)
 
@@ -39,6 +57,13 @@ def test_get_user_by_id(client, created_user, admin_headers):
 
     assert response.status_code == 200
     assert response.json()["email"] == created_user["email"]
+
+
+def test_get_user_forbidden_for_regular_user(client, created_user, auth_headers):
+    response = client.get(f"/users/{created_user['id']}", headers=auth_headers)
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Admin privileges required"
 
 
 def test_get_user_not_found(client, admin_headers):
