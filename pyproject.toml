@@ -13,5 +13,5 @@ target-version = "py310"
 select = ["E", "W", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
+pythonpath = [".", "week4_agent"]
+testpaths = ["tests", "week4_agent/tests"]

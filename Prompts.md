@@ -172,3 +172,87 @@ Add only the prompts used during Week 3.
 Keep the existing formatting.
 
 Stop after Task 6 is complete.
+
+---
+
+# Week 4 – prompts.md
+
+## Prompt 1 – Roadmap Planning
+
+I am starting Week 4 of my internship/project. The attached image contains the complete Week 4 roadmap and requirements (agent concepts: architecture, tools, function calling, hooks, memory, plugins, ReAct, LangChain/LlamaIndex intro, agentic coding tools; practical assignment: research agent with web search, memory, hooks, file-read plugin, multi-hop demo, prompts.md update).
+
+Break the roadmap down into topics, practical assignments, dependencies, ordering, and the final deliverable.
+
+Do not generate the complete project immediately. Teach each concept briefly before implementing it, connect it to the project, then give the smallest practical implementation and let me test it before moving on.
+
+Give: the roadmap in order, recommended folder structure, technologies needed, which APIs require keys and free alternatives, the first concept to learn, and the first small task.
+
+Do not start implementing everything yet.
+
+---
+
+## Prompt 2 – Concept 1 Teaching
+
+Start with Concept 1: AI agents vs chatbots vs copilots.
+
+Teach it like a tutor — clear, practical, not over-explained. Cover: what each of the three is, key differences, real-world examples, what makes something agentic, why our Week 4 research agent is an agent rather than a chatbot, how this connects to planner → executor → memory, and a small example of a chatbot vs an agent handling the same task.
+
+Do not write any code yet.
+
+End with 3-5 short comprehension check questions and wait for my answers before moving to Concept 2.
+
+---
+
+## Prompt 3 – Technical Implementation Kickoff
+
+Start the technical implementation of Week 4 now. Do not spend time teaching concepts first — explain alongside implementation when relevant.
+
+Work step by step. Do not build the entire project at once. Do not modify or break the existing Week 1-3 FastAPI/React work. Inspect the existing repository and dependencies before creating files. Reuse the existing Python environment where practical. No hardcoded API keys — use `.env`/`.env.example`. Avoid paid services unless necessary. Stop after each small step and tell me exactly what to run and what output to expect.
+
+Step 1: inspect the repo (Python version, dependencies, structure, pytest config, `.gitignore`/`.env` setup). Step 2: create only the initial Week 4 structure and environment setup. Step 3: create the smallest possible LLM client that makes one API call and returns a response — no memory, hooks, plugins, ReAct, ChromaDB, LangChain, or LlamaIndex yet.
+
+Stop after Steps 1-3 and wait for me to test before proceeding.
+
+---
+
+## Prompt 4 – Repo Location Decision
+
+Before creating any files, inspect the existing repository and tell me whether Week 4 should be implemented inside the existing `task-manager-api` repo as a new module/folder, or as a completely separate repository. Explain the recommendation based on the existing project structure (git remotes, branch history, `Prompts.md` convention).
+
+Do not create any files until I approve the location.
+
+---
+
+## Prompt 5 – Branch Setup
+
+Create a new branch named `week4` from the current `week3` branch, following the same branching strategy used for previous weeks.
+
+Do not modify existing Week 1-3 code unless absolutely necessary. Keep all Week 4 implementation inside the new `week4` branch under the `week4_agent/` folder.
+
+Before making changes, show the git commands to run, which files will be created, and which existing files (if any) will be modified. Wait for confirmation before creating or modifying anything.
+
+After creating the branch: verify I'm on `week4`, show git status, do not commit anything yet, do not modify any existing files yet, then continue with Step 2 (initial project structure).
+
+---
+
+## Prompt 6 – Full Autonomous Implementation
+
+Act as the lead developer for the Week 4 implementation from this point onward, using the Week 4 roadmap image as the source of truth. Follow every requirement in order:
+
+1. Build the research agent.
+2. Add a web-search skill.
+3. Add session memory.
+4. Implement hooks that log every tool call with timestamps.
+5. Add a plugin system.
+6. Implement a file-reader plugin for `.txt` and `.pdf` files.
+7. Implement multi-step (ReAct-style) reasoning.
+8. Demonstrate one agent using all capabilities together.
+9. Update `Prompts.md`.
+10. Write/update the README with setup, architecture, and usage.
+11. Add appropriate tests.
+
+Requirements: stay on the `week4` branch, keep all code inside `week4_agent/`, don't break Week 1-3 functionality, use environment variables for secrets, prefer free services, keep the architecture extensible and documented.
+
+Work independently — inspect the repo, decide file placement, create/modify/organize files, install dependencies, run commands, debug and fix errors, and verify each feature — without asking for manual steps unless something requires information only I can provide (e.g. an API key or a decision that can't be inferred).
+
+When complete, provide: a summary of everything implemented, the final project structure, commands to run the project and the tests, and a checklist of every Week 4 requirement with where it was implemented.
