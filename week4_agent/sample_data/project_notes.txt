@@ -1,0 +1,8 @@
+Project Notes - Internal
+
+- Our CI pipeline currently pins the Rust toolchain to the latest stable
+  release and re-checks it every Monday.
+- Last audit flagged that some of our dependencies do not yet support
+  async traits without the nightly toolchain.
+- Action item: confirm whether the current stable Rust release has closed
+  that gap before removing the nightly fallback job.

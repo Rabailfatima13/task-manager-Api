@@ -1,0 +1,6 @@
+anthropic
+openai
+python-dotenv
+ddgs
+pypdf
+requests

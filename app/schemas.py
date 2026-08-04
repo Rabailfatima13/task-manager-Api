@@ -1,4 +1,13 @@
+from enum import Enum
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+
+class Role(str, Enum):
+    """The two authorization roles a user can hold."""
+
+    user = "user"
+    admin = "admin"
 
 
 # ---- User schemas ----
@@ -16,6 +25,15 @@ class UserRead(BaseModel):
 
     id: int
     email: EmailStr
+    role: Role
+
+
+# ---- Auth schemas ----
+class Token(BaseModel):
+    """JWT returned by the login endpoint."""
+
+    access_token: str
+    token_type: str = "bearer"
 
 
 # ---- Task schemas ----
