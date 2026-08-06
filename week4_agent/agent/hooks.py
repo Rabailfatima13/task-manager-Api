@@ -25,7 +25,9 @@ class HookManager:
         timestamp = datetime.datetime.now().isoformat(timespec="seconds")
         self._log(f"[{timestamp}] CALL   {tool_name} input={tool_input}")
 
-    def after(self, tool_name: str, tool_input: dict, output: Any) -> None:
+    def after(
+        self, tool_name: str, tool_input: dict, output: Any, success: bool = True
+    ) -> None:
         timestamp = datetime.datetime.now().isoformat(timespec="seconds")
         preview = str(output).replace("\n", " ")[:200]
         self._log(f"[{timestamp}] RESULT {tool_name} output={preview!r}")

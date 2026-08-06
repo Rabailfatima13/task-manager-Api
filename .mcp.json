@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "task-manager": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "week5_orchestration.mcp_server.server"
+      ],
+      "env": {}
+    }
+  }
+}

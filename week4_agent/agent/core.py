@@ -36,12 +36,16 @@ class Agent:
         hooks: HookManager | None = None,
         model: str = DEFAULT_MODEL,
         complete_fn: Callable[..., dict] = create_completion,
+        tools: list[Tool] | None = None,
+        system_prompt: str | None = None,
     ) -> None:
         self.memory = memory or SessionMemory()
         self.hooks = hooks or HookManager()
         self.model = model
         self.complete_fn = complete_fn
-        self._tools: dict[str, Tool] = {t.name: t for t in _tools_pkg.all_tools()}
+        self.system_prompt = system_prompt or SYSTEM_PROMPT
+        source_tools = tools if tools is not None else _tools_pkg.all_tools()
+        self._tools: dict[str, Tool] = {t.name: t for t in source_tools}
         self._register_memory_tool()
 
     def _register_memory_tool(self) -> None:
@@ -74,19 +78,22 @@ class Agent:
 
     def _system_prompt(self) -> str:
         facts = self.memory.facts_summary()
-        return f"{SYSTEM_PROMPT}\n\nFacts remembered so far this session:\n{facts}"
+        return f"{self.system_prompt}\n\nFacts remembered so far this session:\n{facts}"
 
     def _execute_tool(self, name: str, tool_input: dict, tool_use_id: str) -> dict:
         self.hooks.before(name, tool_input)
         tool = self._tools.get(name)
+        success = True
         try:
             if tool is None:
                 output = f"Error: unknown tool '{name}'"
+                success = False
             else:
                 output = tool.run(**tool_input)
         except Exception as exc:  # noqa: BLE001 - surface tool failures back to the model
             output = f"Error running tool '{name}': {exc}"
-        self.hooks.after(name, tool_input, output)
+            success = False
+        self.hooks.after(name, tool_input, output, success=success)
         return {"tool_use_id": tool_use_id, "content": str(output)}
 
     def run(self, user_input: str, max_steps: int = 6) -> str:

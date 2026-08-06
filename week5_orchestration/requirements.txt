@@ -1,0 +1,2 @@
+# Official Model Context Protocol Python SDK (server + client).
+mcp
