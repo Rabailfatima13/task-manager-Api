@@ -14,4 +14,4 @@ select = ["E", "W", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "week4_agent"]
-testpaths = ["tests", "week4_agent/tests"]
+testpaths = ["tests", "week4_agent/tests", "week5_orchestration/tests"]
